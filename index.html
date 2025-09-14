@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتي الرقمية - Digital Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+        
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        .swal2-popup {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .snap-logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: block;
+        }
+        .package {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid #eee;
+        }
+        .package-title {
+            font-weight: bold;
+            color: #333;
+        }
+        .package-price {
+            color: #25D366;
+            font-weight: bold;
+        }
+        .dark-mode {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        .dark-mode .package {
+            background-color: #2d2d2d;
+            border-color: #3d3d3d;
+        }
+        .dark-mode .package-title {
+            color: #fff;
+        }
+        .dark-mode .swal2-title {
+            color: #fff;
+        }
+        .dark-mode .swal2-html-container {
+            color: #ddd;
+        }
+        
+        :root {
+            --primary-color: #6f42c1;
+            --secondary-color: #20c997;
+            --accent-color: #fd7e14;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f8f9fa;
+            --text-muted: #adb5bd;
+            --success-color: #198754;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            padding-top: 80px;
+            transition: all 0.3s;
+        }
+        
+        body[dir="ltr"] {
+            font-family: 'Roboto', 'Cairo', sans-serif;
+        }
+        
+        h3 {
+            text-align: center;
+        }
+        
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1rem;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://j.top4top.io/m_3519f7h9m0.mp4');
+            background-size: cover;
+            background-position: center;
+            padding: 7rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .music-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .service-description {
+            color: #ffffff !important;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a32a3;
+            border-color: #5a32a3;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .btn-telegram {
+            background-color: #0088cc;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .btn-telegram:hover {
+            background-color: #006da3;
+            color: white;
+        }
+        
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        [dir="rtl"] .section-title::after {
+            right: 0;
+        }
+        
+        [dir="ltr"] .section-title::after {
+            left: 0;
+        }
+        
+        .service-category {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #1a1a1a, #2c2c2c);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            width: 140px;
+            text-align: center;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+        
+        .payment-name {
+            font-weight: 600;
+            margin-top: 5px;
+            color: var(--text-color);
+        }
+        
+        .contact-info {
+            background: linear-gradient(145deg, #1a1a1a, #2c2c2c);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: #0a0a0a;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .icon-text-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 4rem 0;
+            }
+            
+            .service-category {
+                padding: 1.5rem;
+            }
+            
+            .payment-methods {
+                gap: 10px;
+            }
+            
+            .payment-method {
+                width: 120px;
+                padding: 10px;
+            }
+            
+            .payment-icon {
+                width: 50px;
+                height: 50px;
+            }
+        }
+        
+           .custom-carousel {
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 10px; /* حواف دائرية */
+            overflow: hidden;
+        }
+        .custom-carousel .carousel-inner, 
+        .custom-carousel .carousel-item {
+            height: 200px; /* الارتفاع المطلوب */
+        }
+        .custom-carousel .carousel-item img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="offcanvas offcanvas-end dark-mode" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+  <div class="offcanvas-header">
+    <h5 id="offcanvasRightLabel"> <i class="bi bi-arrow-repeat"></i> اسعار النجوم - الاسعار تتغير</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+                    <div class="package">
+                        
+                        <span class="package-title">50 نجمة</span>
+                        <span class="package-price">10 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">100 نجمة</span>
+                        <span class="package-price">20 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">150 نجمة</span>
+                        <span class="package-price">30 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">200 نجمة</span>
+                        <span class="package-price">40 دينار</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-title">250 نجمة</span>
+                        <span class="package-price">50 دينار</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-title">300 نجمة</span>
+                        <span class="package-price">60 دينار</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-title">500 نجمة</span>
+                        <span class="package-price">90 دينار</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-title">1000 نجمة</span>
+                        <span class="package-price">180 دينار</span>
+                    </div>
+  </div>
+</div>
+
+  <div class="offcanvas offcanvas-end dark-mode" tabindex="-1" id="offcanvasRight1" aria-labelledby="offcanvasRight1Label">
+  <div class="offcanvas-header">
+    <h5 id="offcanvasRight1Label"> <i class="bi bi-arrow-repeat"></i> اسعار مميز - الاسعار تتغير</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    
+    <div class="container my-5">
+        <div id="customCarousel" class="carousel slide custom-carousel" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://www.drtelegram.com/upload/media/blog/What-is-Telegram-premium.webp" class="d-block w-100" alt="صورة 1">
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="package">
+                        
+                        <span class="package-title"> شهر - تسجيل دخول</span>
+                        <span class="package-price">45 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">3 شهور - اهداء</span>
+                        <span class="package-price">145 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">6 شهور - اهداء </span>
+                        <span class="package-price">185 دينار</span>
+                    </div>
+                     <div class="package">
+                        <span class="package-title">سنه - اهداء</span>
+                        <span class="package-price">336 دينار</span>
+                    </div>
+  </div>
+</div>
+
+
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-patch-check"></i> 
+                <span class="ar-text">خدماتي</span>
+                <span class="en-text d-none">MyServices</span>
+                <button id="headerMusicToggle" class="btn btn-sm btn-outline-light ms-2">
+                    <i class="bi bi-earbuds" id="headerMusicIcon"></i>
+                </button>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link ar-text" href="#services">الخدمات</a><a class="nav-link en-text d-none" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link ar-text" href="#payment">طرق الدفع</a><a class="nav-link en-text d-none" href="#payment">Payment</a></li>
+                    <li class="nav-item"><a class="nav-link ar-text" href="#contact">التواصل</a><a class="nav-link en-text d-none" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero-section text-center">
+        <audio id="bgMusic" loop>
+            <source src="https://f.top4top.io/m_3518r70ls1.mp3" type="audio/mpeg">
+        </audio>
+        
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 ar-text">خدمات رقمية متكاملة</h1>
+            <h1 class="display-4 fw-bold mb-4 en-text d-none">Complete Digital Services</h1>
+            
+            <p class="lead mb-4 ar-text">جميع الخدمات الرقمية التي تحتاجها في مكان واحد بجودة عالية وأسعار مناسبة</p>
+            <p class="lead mb-4 en-text d-none">All digital services you need in one place with high quality and competitive prices</p>
+            
+            <a href="#services" class="btn btn-outline-danger btn-lg me-2 ar-text">استعرض الخدمات</a>
+            <a href="#services" class="btn btn-outline-danger btn-lg me-2 en-text d-none">Explore Services</a>
+            
+            <a href="#contact" class="btn btn-outline-danger btn-lg ar-text">اطلب الآن</a>
+            <a href="#contact" class="btn btn-outline-danger btn-lg en-text d-none">Order Now</a>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div id="customCarousel" class="carousel slide custom-carousel" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://www.drtelegram.com/upload/media/blog/What-is-Telegram-premium.webp" class="d-block w-100" alt="صورة 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://i.pcmag.com/imagery/reviews/05cItXL96l4LE9n02WfDR0h-5.fit_scale.size_1028x578.v1582751026.png" class="d-block w-100" alt="صورة 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://www.allkeyshop.com/blog/wp-content/uploads/xbox-game-pass-june-games-1200x628-1.webp" class="d-block w-100" alt="صورة 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://techcrunch.com/wp-content/uploads/2022/08/snapchat_plus_image.jpg" class="d-block w-100" alt="صورة 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://risevisible.com/wp-content/uploads/2023/02/meta-verified.jpg" class="d-block w-100" alt="صورة 5">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://static.invenglobal.com/upload/image/2025/02/11/i1739301670229406.jpeg" class="d-block w-100" alt="صورة 6">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#customCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">السابق</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#customCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">التالي</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto ar-text">خدماتنا</h2>
+            <h2 class="text-center section-title mx-auto en-text d-none">Our Services</h2>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+  </symbol>
+</svg>
+
+            
+            <div class="alert alert-danger d-flex text-center align-items-center" role="alert">
+  <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+  <div>
+    الاسعار غير ثابته وتختلف علي سعر صرف الدولار
+  </div>
+</div>
+            
+            <!-- خدمات تيليجرام -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h3 class="ar-text">خدمات تيليجرام</h3>
+                    <h3 class="en-text d-none">Telegram Services</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-telegram service-icon"></i>
+                                <h4 class="ar-text">تيليجرام بريميوم</h4>
+                                <h4 class="en-text d-none">Telegram Premium</h4>
+                                <p class="service-description ar-text">اشتراكات مميزة لمدة سنة، 6 أشهر، 3 أشهر أو شهر واحد</p>
+                                <p class="service-description en-text d-none">Premium subscriptions for 1 year, 6 months, 3 months or 1 month</p>
+                                <br>
+                                    <p class="btn btn-outline-success ar-text" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight1" aria-controls="offcanvasRight1"><i class="bi bi-bag"></i> الاسعار </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-star-fill service-icon"></i>
+                                <h4 class="ar-text">نجوم تيليجرام</h4>
+                                <h4 class="en-text d-none">Telegram Stars</h4>
+                                <br>
+                                    <p class="btn btn-outline-success ar-text"><i class="bi bi-check-lg"></i>  متوفر اي كميات من 50 نجمه وفوق اهداء  </p> <br>
+                                        <p class="btn btn-outline-success ar-text" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"><i class="bi bi-bag"></i> الاسعار </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-cash-coin service-icon"></i>
+                                <h4 class="ar-text">سحب نجوم تيليجرام</h4>
+                                <h4 class="en-text d-none">Telegram Stars Withdrawal</h4>
+                                <p class="service-description ar-text">تحويل نجوم تيليجرام إلى رصيد ليبيانا او مدار اقل حاجه الف للسحب</p>
+                                <p class="service-description en-text d-none">Convert Telegram Stars to earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-megaphone service-icon"></i>
+                                <h4 class="ar-text">تعزيز قنوات تيليجرام</h4>
+                                <h4 class="en-text d-none">Telegram Channel Boosting</h4>
+                                <p class="service-description ar-text">تعزيرات قناة تيليجرام (جديده / قديمة)</p>
+                                <p class="service-description en-text d-none">Telegram channel (new / old)</p>
+                                <p class="btn btn-outline-danger ar-text"> <i class="bi bi-person-x"></i> تعزيزات حسابات محذوفه</p>
+                                <p class="btn btn-outline-danger en-text d-none"><i class="bi bi-person-x"></i>Boost Deleted accounts</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-code-slash service-icon"></i>
+                                <h4 class="ar-text">برمجة بوتات تيليجرام</h4>
+                                <h4 class="en-text d-none">Telegram Bots Programming</h4>
+                                <p class="service-description ar-text">برمجة بوتات مخصصة باستخدام PHP، Python، Lua</p>
+                                <p class="service-description en-text d-none">Custom bot programming using PHP, Python, Lua</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-gift service-icon"></i>
+                                <h4 class="ar-text">هدية تيليجرام NFT</h4>
+                                <h4 class="en-text d-none">Telegram Gift NFT</h4>
+                                <p class="service-description en-text d-none">Send gifts and premium subscriptions to others</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خدمات وسائل التواصل الاجتماعي والتحقق -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h3 class="ar-text">وسائل التواصل والتحقق</h3>
+                    <h3 class="en-text d-none">Social Media & Verification</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-snapchat service-icon"></i>
+                                <h4 class="ar-text">سناب شات بلس </h4>
+                                <h4 class="en-text d-none">snapchat +</h4>
+                                <p class="service-description ar-text">اهداء 3 شهور، اهداء 6 شهور</p>
+                                <p class="service-description en-text d-none">gift for 6 months, 3 months</p>
+                                <p class="btn btn-outline-danger ar-text"><i class="bi bi-fire"></i> اقل سعر في سوق</p> <p class="btn btn-outline-success ar-text" onclick="showSubscriptionModal()"><i class="bi bi-check-lg"></i>شراء</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-facebook service-icon"></i>
+                                <h4 class="ar-text">توثيق فيسبوك</h4>
+                                <h4 class="en-text d-none">Facebook Verification</h4>
+                                <p class="service-description ar-text">العلامة الزرقاء، صفحة، حساب شخصي</p>
+                                <p class="service-description en-text d-none">Blue badge, page, personal account</p>
+                                <p class="btn btn-outline-danger ar-text"><i class="bi bi-exclamation-triangle-fill"></i> ضروري تحط صورتك + تسجيل دخول </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card- body text-center">
+                                <i class="bi bi-instagram service-icon"></i>
+                                <h4 class="ar-text">توثيق انستغرام</h4>
+                                <h4 class="en-text d-none">Instagram Verification</h4>
+                                <p class="service-description ar-text">العلامة الزرقاء، حساب شخصي، حساب أعمال</p>
+                                <p class="service-description en-text d-none">Blue badge, personal account, business account</p>
+                                <p class="btn btn-outline-danger ar-text"><i class="bi bi-exclamation-triangle-fill"></i> ضروري تحط صورتك + تسجيل دخول </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-discord service-icon"></i>
+                                <h4 class="ar-text">نيترو ديسكورد</h4>
+                                <h4 class="en-text d-none">Discord Nitro</h4>
+                                <p class="service-description ar-text">شهري - سنوي</p>
+                                <p class="service-description en-text d-none">Nitro Basic, Monthly, Yearly subscriptions</p>
+                                <p class="btn btn-outline-danger ar-text"><i class="bi bi-exclamation-triangle-fill"></i> تسجيل دخول </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-heart service-icon"></i>
+                                <h4 class="ar-text">رشق جميع البرامج</h4>
+                                <h4 class="en-text d-none">All Apps smm service</h4>
+                                <p class="service-description ar-text">انستغرام، تيك توك، يوتيوب، سناب شات</p>
+                                <p class="service-description en-text d-none">Instagram, TikTok, YouTube, Snapchat</p>
+                                <p class="btn btn-outline-danger ar-text"><i class="bi bi-fire"></i> رشق سريع ورخيص + ضمان </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-megaphone service-icon"></i>
+                                <h4 class="ar-text">إعلانات فيسبوك الممولة</h4>
+                                <h4 class="en-text d-none">Facebook Paid Ads</h4>
+                                <p class="service-description ar-text">إدارة الحملات، استهداف</p>
+                                <p class="service-description en-text d-none">Campaign management, targeting</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-shield-check service-icon"></i>
+                                <h4 class="ar-text">توثيق حسابات برامج KYC</h4>
+                                <h4 class="en-text d-none">KYC Verification</h4>
+                                <p class="service-description ar-text">بايبت، كاست، ريدوت باي</p>
+                                <p class="service-description en-text d-none">bybit, kast, Redot Pay</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خدمات الألعاب -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h3 class="ar-text">خدمات الألعاب</h3>
+                    <h3 class="en-text d-none">Gaming Services</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-phone-landscape service-icon"></i>
+                                <h4 class="ar-text">شحن جميع الألعاب</h4>
+                                <h4 class="en-text d-none">All Games Top-Up</h4>
+                                <p class="service-description ar-text">فورت نايت، ببجي، فري فاير، وارزون</p>
+                                <p class="service-description en-text d-none">Fortnite, PUBG, Free Fire, Warzone</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-controller service-icon"></i>
+                                <h4 class="ar-text">سيرفرات ألعاب</h4>
+                                <h4 class="en-text d-none">Game Servers</h4>
+                                <p class="service-description ar-text">ماين كرافت، كونتر سترايك، جي تي اي</p>
+                                <p class="service-description en-text d-none">Minecraft, Counter-Strike, GTA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خدمات الويب والسيرفرات -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h3 class="ar-text">خدمات الويب والسيرفرات</h3>
+                    <h3 class="en-text d-none">Web & Server Services</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-hdd-network service-icon"></i>
+                                <h4 class="ar-text">سيرفرات مواقع</h4>
+                                <h4 class="en-text d-none">Website Servers</h4>
+                                <p class="service-description ar-text">استضافة ويب، cPanel، خوادم مشتركة</p>
+                                <p class="service-description en-text d-none">Web hosting, cPanel, shared hosting</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-hdd-stack service-icon"></i>
+                                <h4 class="ar-text">سيرفرات VPS</h4>
+                                <h4 class="en-text d-none">VPS Servers</h4>
+                                <p class="service-description ar-text">Linux, Windows, موارد مخصصة</p>
+                                <p class="service-description en-text d-none">Linux, Windows, dedicated resources</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-pc-display service-icon"></i>
+                                <h4 class="ar-text">سيرفرات RDP</h4>
+                                <h4 class="en-text d-none">RDP Servers</h4>
+                                <p class="service-description ar-text">وصول عن بعد، موارد عالية، أمان</p>
+                                <p class="service-description en-text d-none">Remote access, high resources, security</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-link-45deg service-icon"></i>
+                                <h4 class="ar-text">نطاقات مواقع</h4>
+                                <h4 class="en-text d-none">Website Domains</h4>
+                                <p class="service-description ar-text">نطاقات .com .net .org</p>
+                                <p class="service-description en-text d-none">.com .net .org domains</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                <div class="service-header">
+                    <h3 class="ar-text" align="center">اشتركات منصات</h3>
+                    <h3 class="en-text d-none" align="center">Platforms subscriptions</h3>
+            
+                </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-apple service-icon"></i>
+                                <h4 class="ar-text">بلس ايفون</h4>
+                                <h4 class="en-text d-none">ios +</h4>
+                                <p class="service-description ar-text">تثبيت تطبيقات من خارج اب ستور</p>
+                                <p class="service-description en-text d-none">install app Without App Store</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-collection-play service-icon"></i>
+                                <h4 class="ar-text">اشتراكات جميع البرامج</h4>
+                                <h4 class="en-text d-none">All Subscriptions</h4>
+                                <p class="service-description ar-text">شاهد VIP، نتفلكس، قيم باس</p>
+                                <p class="service-description en-text d-none">Shahid VIP, Netflix, xbox game pass</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- قسم طرق الدفع -->
+    <section id="payment" class="py-5 bg-dark">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto ar-text">طرق الدفع المتاحة</h2>
+            <h2 class="text-center section-title mx-auto en-text d-none">Available Payment Methods</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9eFMT_Ot5Zbg5ADJKeVM4s2Q41ASjuyn8dw&s" alt="Libyana" class="payment-icon">
+                    <span class="payment-name ar-text"> ليبيانا</span>
+                    <span class="payment-name en-text d-none">Libyana</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://play-lh.googleusercontent.com/BHVcdZSbnCjZ6gNO2xX6iOyGwM5HvCb5hP-8T2OI7hdlDxOMC8UzquoZbOSNb07iiQ" alt="Madar" class="payment-icon">
+                    <span class="payment-name ar-text">مدار</span>
+                    <span class="payment-name en-text d-none">Madar</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://www.anis.ly/img/logo.png" alt="Anis Wallet" class="payment-icon">
+                    <span class="payment-name ar-text">محفظة انيس</span>
+                    <span class="payment-name en-text d-none">Anis Wallet</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiv0etRAiFOI97IZWvAAYyLbsvByYRdvhLLg&s" alt="primotk" class="payment-icon">
+                    <span class="payment-name ar-text">بريموتك</span>
+                    <span class="payment-name en-text d-none">primotech</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://play-lh.googleusercontent.com/Ab5YgjlxTN30ceb0TKcMtMvIRn0j2el77wG8t0Km-1ZAEp-f_OHb5cKde_Zmu5pzSSo" alt="Sadad" class="payment-icon">
+                    <span class="payment-name ar-text">خدمة سداد</span>
+                    <span class="payment-name en-text d-none">Sadad Service</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://www.ncb.ly//img/logo-footer.png" alt="Bank Transfer" class="payment-icon">
+                    <span class="payment-name ar-text">تحويل مصرفي</span>
+                    <span class="payment-name en-text d-none">Bank Transfer</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDtda_ohVWGpSj16pYlRaWkEBYidIpLOcQYQ&s" alt="Cash" class="payment-icon">
+                    <span class="payment-name ar-text">كاش</span>
+                    <span class="payment-name en-text d-none">Cash</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/USDT_Logo.png" alt="USDT" class="payment-icon">
+                    <span class="payment-name">USDT</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://ton.org/download/ton_symbol.png" alt="TON" class="payment-icon">
+                    <span class="payment-name">TON</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/litecoin-ltc-icon.png" alt="LTC" class="payment-icon">
+                    <span class="payment-name">LTC</span>
+                </div>
+                <div class="payment-method">
+                    <img src="https://affiegy.com/wp-content/uploads/2025/04/images-1.jpeg" alt="vodafone" class="payment-icon">
+                    <span class="payment-name">vodafone cash</span>
+                </div>
+                
+                <div class="payment-method">
+                    <img src="https://www.ha55a.com/imgs/d5f7feec-3ea0-4064-93db-25edf7e66eea.png" alt="asiacell" class="payment-icon">
+                    <span class="payment-name">asiacell</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title mx-auto ar-text">التواصل معنا</h2>
+            <h2 class="text-center section-title mx-auto en-text d-none">Contact Us</h2>
+            
+            <div class="contact-info">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                    
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="icon-text-group justify-content-center">
+                            <div>
+                                <p class="mt-4 ar-text">لطلب الخدمات يرجى التواصل عبر التيليجرام</p>
+                <p class="mt-4 en-text d-none">To order services, please contact via Telegram</p> 
+                <a href="https://t.me/II99l9" class="btn btn-telegram btn-lg mt-3" target="_blank">
+                    <i class="bi bi-telegram me-2"></i>
+                    <span class="ar-text">تواصل عبر تيليجرام</span>
+                    <span class="en-text d-none">Contact via Telegram</span>
+                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="ar-text"><i class="bi bi-patch-check"></i> 2025 خدماتي. جميع الحقوق محفوظة.</p>
+            <p class="en-text d-none"><i class="bi bi-patch-check"></i> 2025 MyServices. All rights reserved.</p>
+        </div>
+        <br>
+        <figcaption class="blockquote-footer">
+  المطور:  II99l9@
+  </figcaption>
+</figure>
+    </footer>
+
+    <!-- مبدل اللغة -->
+    <div class="language-switcher">
+        <div class="btn-group">
+            <button class="btn btn-dark active" id="arabicBtn">العربية</button>
+            <button class="btn btn-dark" id="englishBtn">English</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function showSubscriptionModal() {
+            // إنشاء النافذة باستخدام SweetAlert2
+            Swal.fire({
+                title: '<div class="header"><img src="https://b.top4top.io/p_3519itk7i0.png" class="snap-logo"><h1 class="snap-title">اشتراك سناب بلس</h1></div>',
+                html: `
+                    <div class="package">
+                        <span class="package-title">3 أشهر</span>
+                        <span class="package-price">60 دينار</span>
+                    </div>
+                    <div class="package">
+                        <span class="package-title">6 أشهر</span>
+                        <span class="package-price">90 دينار</span>
+                    </div>
+                    <p>يرجى التحويل إلى رقم التالي :</p>
+                        <span>رقم التحويل: <strong>0928102731</strong></span>
+                    </div>
+                    <p> بعد تحول ضيف حسابي علي السناب 
+                    <a href="https://www.snapchat.com/add/nuxxop" class="btn btn-outline-warning" target="_blank"> حسابي <i class="bi bi-snapchat"></i></a>
+                       ودز سكرين لحسابي تيلي ومعا يوزر حسابك <i class="bi bi-arrow-down"></i></p>
+                    <a href="https://t.me/II99l9" class="btn btn-outline-success ar-text" target="_blank"> اكمال الشراء <i class="bi bi-check-lg"></i></a>
+                `,
+				  icon: '',
+                showCloseButton: true,
+                showCancelButton: false,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'dark-mode'
+                },
+                width: 600
+            });
+        }
+        
+        // التحكم بالموسيقى
+        const bgMusic = document.getElementById('bgMusic');
+        const headerMusicToggle = document.getElementById('headerMusicToggle');
+        const headerMusicIcon = document.getElementById('headerMusicIcon');
+        let isPlaying = false;
+        
+        headerMusicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                headerMusicIcon.classList.remove('bi-pause');
+                headerMusicIcon.classList.add('bi-music-note-beamed');
+            } else {
+                bgMusic.play();
+                headerMusicIcon.classList.remove('bi-music-note-beamed');
+                headerMusicIcon.classList.add('bi-pause');
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // مبدل اللغة
+        const arabicBtn = document.getElementById('arabicBtn');
+        const englishBtn = document.getElementById('englishBtn');
+        const arTexts = document.querySelectorAll('.ar-text');
+        const enTexts = document.querySelectorAll('.en-text');
+        const body = document.body;
+        
+        arabicBtn.addEventListener('click', function() {
+            body.setAttribute('dir', 'rtl');
+            arabicBtn.classList.add('active');
+            englishBtn.classList.remove('active');
+            
+            arTexts.forEach(el => el.classList.remove('d-none'));
+            enTexts.forEach(el => el.classList.add('d-none'));
+        });
+        
+        englishBtn.addEventListener('click', function() {
+            body.setAttribute('dir', 'ltr');
+            englishBtn.classList.add('active');
+            arabicBtn.classList.remove('active');
+            
+            arTexts.forEach(el => el.classList.add('d-none'));
+            enTexts.forEach(el => el.classList.remove('d-none'));
+        });
+        
+        // تأثير التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        
+        window.onload = function() {
+usdtModal();
+};
+
+
+function usdtModal() {
+            // إنشاء النافذة باستخدام SweetAlert2
+            Swal.fire({
+                title: '<div class="header"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/USDT_Logo.png" class="snap-logo"><h1 class="snap-title"> مطلوب USDT </h1></div>',
+                html: `
+                         <strong>اي كمية نشري مهم بصرف كويس</strong>
+                        <br>
+                        <strong>للتواصل :</strong>
+                    <br>
+                    <a href="https://t.me/II99l9" class="btn btn-primary ar-text" target="_blank"> تيليجرام <i class="bi bi-telegram"></i></a> <a href="https://wa.me/218928102731" class="btn btn-success ar-text" target="_blank"> واتساب <i class="bi bi-whatsapp"></i></a>
+                `,
+				  icon: '',
+                showCloseButton: true,
+                showCancelButton: false,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'dark-mode'
+                },
+                width: 600
+            });
+        }
+        
+        
+    </script>
+</body>
+</html>
